@@ -13,4 +13,6 @@ Index size = 13GB
 
 ## x86
 ### 4 cores
-![x86_4_core_perf](https://user-images.githubusercontent.com/8790438/44524211-e6344000-a6dc-11e8-8080-69e759259c93.png)
+[data](data/web-search/x86_4cores.zip)
+
+[[images/web-search/x86_4cores.png|alt=x86_4]]
