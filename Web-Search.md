@@ -4,12 +4,12 @@ Index size = 13GB
 ###  8 cores
 [data](https://raw.githubusercontent.com/rahulketch/cloudsuite-tuning/master/web-search/data/ARM_8cores/data.csv)
 
-[[https://raw.githubusercontent.com/rahulketch/cloudsuite-tuning/master/web-search/data/ARM_8cores/plot.png|alt=ARM_8]]
+[[images/web-search/ARM_8cores.png|alt=ARM_8]]
 
 ###  4 cores
 [data](https://raw.githubusercontent.com/rahulketch/cloudsuite-tuning/master/web-search/data/ARM_4cores/data.csv)
 
-[[https://raw.githubusercontent.com/rahulketch/cloudsuite-tuning/master/web-search/data/ARM_4cores/plot.png|alt=ARM_4]]
+[[images/web-search/ARM_4cores.png|alt=ARM_4]]
 
 ## x86
 ### 4 cores
