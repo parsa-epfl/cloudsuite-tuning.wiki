@@ -2,12 +2,12 @@
 Index size = 13GB
 ## ARM Server
 ###  8 cores
-[data](https://raw.githubusercontent.com/rahulketch/cloudsuite-tuning/master/web-search/data/ARM_8cores/data.csv)
+[data](data/web-search/ARM_8cores.zip)
 
 [[images/web-search/ARM_8cores.png|alt=ARM_8]]
 
 ###  4 cores
-[data](https://raw.githubusercontent.com/rahulketch/cloudsuite-tuning/master/web-search/data/ARM_4cores/data.csv)
+[data](data/web-search/ARM_4cores.zip)
 
 [[images/web-search/ARM_4cores.png|alt=ARM_4]]
 
