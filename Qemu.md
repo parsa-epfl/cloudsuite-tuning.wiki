@@ -303,3 +303,37 @@ Finally you can use the following command to run the multiple Qemu instances usi
 `./mrun -r qemu-setup-sample-file.xml -qmp`
 ## Multiple Qemu instances with simulated network
 ### Building our `ns3`
+First go to the `ns3` directory which is `3rdparty/ns3` and then run the following commands. The first command may warn you of some disabled features but as long as the networking works it is fine.
+```
+./waf configure —enable-examples —enable-sudo
+./waf
+```
+### Running `mrun` with `ns3` enabled
+You have to run the following:
+`sudo ./mrun -r qemu-setup-sample-file.xml -qmp -ns /home/aasgari/Documents/qflex/3rdparty/ns3`
+in which ` /home/aasgari/Documents/qflex/3rdparty/ns3` should be the path to the `ns3` directory in the repository. This is not updated in the `mrun` help as of today.
+
+Remember to initialize `eth0` interfaces for the Qemu instances from inside like this:
+`sudo ifconfig eth0 10.10.10.10/24` in one of them and `sudo ifconfig eth0 10.10.10.11/24` in another.
+
+To make sure the networking is working you can use `netcat` and `telnet` to see if you are able to establish TCP connections. In some cases your host machine may ban some network functionalities because we are using a special simulated network architecture. If your `iptables` deny TCP connections for example, you may get into trouble. More information can be found in [this](https://github.com/parsa-epfl/qflex/issues/6) issue. 
+
+It is informative to show you the simulated network architecture for the simplest scenario:
+```
+  +-----------------+             +-----------------+             +-------------------+
+  |                 |             |                 |             |                   |
+  |    Instance 1   |             |    ns3 script   |             |     Instance 2    |
+  |                 |             |                 |             |                   |
+  +-----------------+             +-----------------+             +-------------------+
+  +-----------------+       +---------------+--------------+      +-------------------+
+  |                 |       |               |              |      |                   |
+  |      tap-0      |       |   tap-0-ns    |  tap-1-ns    |      |       tap-1       |
+  |                 |       |               |              |      |                   |
+  +-----------------+       +---------------+--------------+      +-------------------+
+             +---------------------------+     +------------------------+
+             |                           |     |                        |
+             |           br-0            |     |          br-1          |
+             |                           |     |                        |
+             +---------------------------+     +------------------------+
+```
+
