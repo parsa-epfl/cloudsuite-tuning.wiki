@@ -334,6 +334,7 @@ It is informative to show you the simulated network architecture for the simples
    |           |      |         |        |         |      |             |
    |           | br-0 |         |        |         | br-1 |             |
    +----------------------------+        +------------------------------+
+               |      |                            |      |
                +------+                            +------+
 ```
 
