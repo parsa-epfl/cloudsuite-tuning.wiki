@@ -3,14 +3,65 @@ This document is not the ultimate version. Some of the referred links are to com
 ## Building our Qemu
 It would be most like the instructions [here](https://parsa-epfl.github.io/qflex//pages/download/) but it has changed a bit and there are several additional things to be aware of. 
 
-TODO: add the edited version of the download page and add the gotcha about ubuntu 18 and using docker to build the stuff.
+1. When installing the basic dependencies you may be prompted that your package manager is unable to install `python-software-properties` which you can ignore,
+2. If you are using `ubuntu 18` Hoss and I found that you can not build our Qemu using it, yet. You can use kind of virtual environment to achieve. I used the following `Dockerfile` to build a Docker image and build the Qemu inside it. All you have to do is to follow Docker documentation and mount the Qemu directory from our repository to the Docker container: 
+```
+FROM ubuntu:16.04
+RUN sed -Ei 's/^# deb-src/deb-src/' /etc/apt/sources.list
+RUN apt-get update -qq
+RUN apt-get install -y \
+    build-essential checkinstall wget sudo \
+        python-dev software-properties-common \
+        pkg-config python-software-properties zip zlib1g-dev unzip libbz2-dev \
+        libtool git-core
+RUN apt-get --no-install-recommends -y build-dep qemu
+RUN mkdir -p /root/Downloads
+WORKDIR /root/Downloads
+RUN wget https://github.com/git-lfs/git-lfs/releases/download/v2.5.1/git-lfs-linux-amd64-v2.5.1.tar.gz
+RUN tar -xf git-lfs-linux-amd64-v2.5.1.tar.gz
+RUN chmod +x install.sh && ./install.sh && git lfs install | grep -q 'Git LFS initialized.'
+ENV GCC_VERSION "5"
+RUN add-apt-repository -y ppa:ubuntu-toolchain-r/test
+RUN apt-get update -qq
+RUN apt-get -y install gcc-${GCC_VERSION} g++-${GCC_VERSION}
+RUN update-alternatives --install /usr/bin/gcc gcc \
+    /usr/bin/gcc-${GCC_VERSION} 20
+RUN update-alternatives --install /usr/bin/g++ g++ \
+    /usr/bin/g++-${GCC_VERSION} 20
+RUN update-alternatives --config gcc
+RUN update-alternatives --config g++
+ENV BOOST "boost_1_59_0"
+ENV BOOST_VERSION "1.59.0"
+RUN wget http://sourceforge.net/projects/boost/files/boost/${BOOST_VERSION}/${BOOST}.tar.bz2 -O /tmp/${BOOST}.tar.gz
+RUN tar -xf /tmp/${BOOST}.tar.gz
+WORKDIR /root/Downloads/${BOOST}
+RUN ./bootstrap.sh --prefix=/usr/local
+RUN ./b2 -j8
+RUN ./b2 install
+```
+3. When cloning the repository and building the Qemu you have to change the commands to the following:
+```
+git clone --branch dev git@github.com:parsa-epfl/qflex.git
+cd qflex
+git submodule update --init --recursive
+cd images
+git checkout master 
+git lfs fetch
+git lfs pull
+cd qemu
+./configure --target-list=aarch64-softmmu \
+             --enable-flexus --disable-werror --enable-extsnap --disable-tpm
+make -j
+```
+4. If everything goes OK you can find the built executable in `qemu/aarch64-softmmu` relative to the `qflex` repository root,
 
+5. I had to manually add the appropriate old apt repository and install `libiscsi-2` in order to run the Qemu executable.
 ## Our Docker compatible ubuntu image
 In order to run Docker inside Qemu you have to use the ubuntu image from [here](https://github.com/parsa-epfl/images/tree/b07d67618b49271cde5dcd80f7826bdaeb4a2713/ubuntu-16.04-blank) which is head of the branch `install-docker-update` as of today. You have to do `git checkout` to the specific version in `images` sub-module and then use `git lfs fetch; git lfs pull;` to pull the big image files. 
 
 Remember to use `initrd.img-4.4.0-83-generic-DockerInstalled` as the `initrd` option for Qemu. We will go through how to use the image files to run Qemu instances in next sections.
 ## Single Qemu instance
-You can use the `qemu-system-aarch64` executable and run the instance by passing the image files as arguments. But it is easier to use the preset scripts from our repository. You can follow the instructions [here](https://github.com/parsa-epfl/qflex/tree/master/scripts) to use our preset scripts to run the Qemu instance, using this method you only need to configure a file to point to the image files and then run the instance using a single command.
+You can use the `qemu-system-aarch64` executable and run the instance by passing the image files as arguments. But it is easier to use the preset scripts from our repository. You can follow the instructions [here](https://github.com/parsa-epfl/qflex/tree/master/scripts) to use our preset scripts to run the Qemu instance, using this method you only need to configure a file to point to the Qemu executable and image files and then run the instance using a single command.
 ## Multiple Qemu instances
 To run multiple Qemu instances you can use `mrun` which is a `python` script developed by @katetsu. It is highly under development so make sure to be synchronized with the team before using it. First we had problem with the edge version of `mrun` to run multiple instances with `ns3` network simulation enabled. Hoss fixed the issue and we used the mrun version from [here](https://github.com/parsa-epfl/qflex/tree/4d938fa97c6984ab3d5f7c9b52f890ecfec72593/scripts/mrun) for the reset of the work. The version mentioned is the head of the branch `mrun_fix` as of today. 
 
