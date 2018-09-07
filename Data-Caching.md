@@ -3,5 +3,6 @@ The machine had 4 NUMA nodes and each time we ran the server and client in diffe
 ![Full Graph](images/data-caching/full-graph.png)
 ## Results for Running on a 24 Core Intel machine
 The machine had 2 NUMA nodes and each time we ran the server and client in different NUMA nodes. The server was configured to run at 2.5 GHz with the Intel turbo boost disabled.
+![Full Graph](images/data-caching/x86.png)
 
 Please note that the errors are normalized regarding the square root of RPS.
