@@ -6,6 +6,10 @@ Index size = 13GB
 IC Cluster Node 101
 - threads pinned to physical cores (non HT)
 ## Instructions/Request
+The following graphs calculate the instruction per request using two methods:
+1. Using the formula (inst/req = inst/cycle * cycles/second * seconds/request)
+We used average latency to get the estimate for seconds/request. 
+2. Just calculating inst/requests. 
 
 ### Using the formula
 [[images/web-search/ipc/formula.png|alt=ws]]
