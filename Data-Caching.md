@@ -6,3 +6,5 @@ The machine had 2 NUMA nodes and each time we ran the server and client in diffe
 ![Full Graph](images/data-caching/x86.png)
 
 Please note that the errors are normalized regarding the square root of RPS.
+## Compared Results from the Two Architectures
+![Full Graph](images/data-caching/x86-arm-1-core.png)
