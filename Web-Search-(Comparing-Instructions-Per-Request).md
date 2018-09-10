@@ -6,7 +6,7 @@ Index size = 13GB
 IC Cluster Node 101
 - threads pinned to physical cores (non HT)
 ## Instructions/Request
-The following graphs calculate the instruction per request using two methods:
+The following graphs calculate and compare the instruction per request for web-search between x86 and ARM Architecture using two methods:
 1. Using the formula (inst/req = inst/cycle * cycles/second * seconds/request)
 We used average latency to get the estimate for seconds/request. 
 2. Just calculating inst/requests. 
@@ -17,6 +17,7 @@ We used average latency to get the estimate for seconds/request.
 ### Directly using number of instructions / total requests
 [[images/web-search/ipc/direct.png|alt=ws]]
 
+The following are the graphs and data which was used to generate the above. They are in the same format as [this page.](Web-Search.md)
 ### x86
 
 [data](data/web-search/x86.zip)
