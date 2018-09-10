@@ -17,7 +17,7 @@ We used average latency to get the estimate for seconds/request.
 ### Directly using number of instructions / total requests
 [[images/web-search/ipc/direct.png|alt=ws]]
 
-The following are the graphs and data which was used to generate the above. They are in the same format as [this page.](Web-Search.md)
+The following are the graphs and data which was used to generate the above. They are in the same format as [this page.](https://github.com/parsa-epfl/cloudsuite-tuning/wiki/Web-Search)
 ### x86
 
 [data](data/web-search/x86.zip)
