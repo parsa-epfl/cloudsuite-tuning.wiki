@@ -19,7 +19,7 @@ Index size = 13GB
 ###  1 cores
 [data](data/web-search/ARM_1core.zip)
 
-[[images/web-search/ARM_2core.png|alt=ARM_1]]
+[[images/web-search/ARM_1core.png|alt=ARM_1]]
 
 ## x86
 ### 4 cores
