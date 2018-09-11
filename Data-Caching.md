@@ -7,4 +7,7 @@ The machine had 2 NUMA nodes and each time we ran the server and client in diffe
 
 Please note that the errors are normalized regarding the square root of RPS.
 ## Compared Results from the Two Architectures
-![Full Graph](images/data-caching/x86-arm-1-core.png)
+Results from running on the x86 machine from PARSA cluster:
+![Full Graph](images/data-caching/x86PARSA-arm-1-core.png)
+Results from running on the x86 machine from IC cluster:
+![Full Graph](images/data-caching/x86IC-arm-1-core.png)
