@@ -7,7 +7,12 @@ The machine had 2 NUMA nodes and each time we ran the server and client in diffe
 
 Please note that the errors are normalized regarding the square root of RPS.
 ## Compared Results from the Two Architectures
+### Done by Ali Asgari - memcached 1.5.9
 Results from running on the x86 machine from PARSA cluster:
 ![Full Graph](images/data-caching/x86PARSA-arm-1-core.png)
 Results from running on the x86 machine from IC cluster (Same with what used for [Web Search](https://github.com/parsa-epfl/cloudsuite-tuning/wiki/Web-Search-(Comparing-Instructions-Per-Request))):
 ![Full Graph](images/data-caching/x86IC-arm-1-core.png)
+### Done by Siddharth Gupta - memcached 1.5.10
+Results from running on Huawei ARM server and IC cluster - 4 cores 2GB:
+![Full Graph](images/data-caching/sid.png)
+You can download the data for [aarch64](data/data-caching/sid-data-caching-arm.csv) or for [x86](data/data-caching/sid-data-caching-x86.csv).
