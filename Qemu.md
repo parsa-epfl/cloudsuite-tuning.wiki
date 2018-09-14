@@ -337,11 +337,13 @@ It is informative to show you the simulated network architecture for the simples
                |      |                            |      |
                +------+                            +------+
 ```
-## Creating images for benchmarks
+## Creating snapshots for benchmarks
 ### Issues
 First we tried to use our docker installed ubuntu image to run the memcached benchmark and create an image with the updated cloudsuite. We had issues running it. One was the one mentioned before in [this section](#running-mrun-with-ns3-enabled). Another was that I was building an [old version of qemu](https://github.com/parsa-epfl/qflex/issues/8), so be careful not to do this again. And the last one was an issue with our code added to qemu which is described [here](https://github.com/parsa-epfl/qflex/issues/9). According to the last issue I will describe how to create the benchmark images using the qemu dev version and with `./configure --target-list=aarch64-softmmu --enable-extsnap` configuration command.
 ### Creating benchmark images and snapshots
 According to what described in the above section, first compile qemu using this configuration command:
 `./configure --target-list=aarch64-softmmu --enable-extsnap`.
 
-TODO: Add rest of the procedure
+There are two ways to create snapshots. One is the old way using a single Qemu node described in [this](https://parsa-epfl.github.io/qflex//pages/download/#example-running-memcached-with-qflex) example.
+
+The second which is using mrun. 
