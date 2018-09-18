@@ -346,4 +346,4 @@ According to what described in the above section, first compile qemu using this 
 
 There are two ways to create snapshots. One is the old way using a single Qemu node described in [this](https://parsa-epfl.github.io/qflex//pages/download/#example-running-memcached-with-qflex) example.
 
-The second which is using mrun. 
+The second which is using mrun is described in [this README](https://github.com/parsa-epfl/cloudsuite-tuning/tree/master/data-caching). 
