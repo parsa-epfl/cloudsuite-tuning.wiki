@@ -7,6 +7,7 @@
 ### 10GB server memory
 
 ### 20GB server memory
+![16Cores_20GBMem]([[images/data-serving/ARM_16C_16GBData_20GBMemory.png]])
 
 ### 40GB server memory
 
